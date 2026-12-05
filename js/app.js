@@ -4,6 +4,7 @@ import { loadConfig, loadStandings, loadSeasonData } from './data.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const mapsUrl = (addr) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(addr)}`;
 const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : '#');
 
 const WIN = new Set(['W', 'OTW', 'SOW']);
@@ -79,7 +80,7 @@ function render(cfg, standings, db) {
   $('offline').hidden = !!db;
 
   const home = cfg.home_rink;
-  $('schedule-lede').textContent = `Varsity games with times and rinks from the team calendar. Home games are at ${home?.name}, ${home?.address}. Times can change, so check before you drive.`;
+  $('schedule-lede').innerHTML = `Varsity games with times and rinks from the team calendar. Home games are at ${esc(home?.name)}, ${home?.address ? `<a href="${esc(mapsUrl(home.address))}" target="_blank" rel="noopener">${esc(home.address)}</a>` : ''}. Times can change, so check before you drive.`;
 
   $('games').innerHTML = games.map((g) => {
     const isHome = g.home_away === 'home';
@@ -96,13 +97,18 @@ function render(cfg, standings, db) {
       right = `<span class="tag">${isToday ? 'Today' : esc(fmt.time(g.start))}</span>`;
     }
     const rink = g.rink_name || 'Rink not listed';
-    const rinkHtml = !isHome && g.rink_address
-      ? `<a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(g.rink_address)}" target="_blank" rel="noopener">${esc(rink)} (directions)</a>`
+    const address = g.rink_address;
+    const rinkHtml = address
+      ? `<a href="${esc(mapsUrl(address))}" target="_blank" rel="noopener">${esc(rink)}</a>`
       : esc(rink);
+    // Upcoming games get a big tap-and-go directions button.
+    const goBtn = address && (!started || isToday)
+      ? `<a class="go" href="${esc(mapsUrl(address))}" target="_blank" rel="noopener" aria-label="Directions to ${esc(rink)}">Directions</a>`
+      : '';
     const extra = [];
     if (r?.goals?.length) extra.push(`Goals: ${r.goals.map((x) => esc(x.scorer)).join(', ')}`);
     if (r?.note) extra.push(esc(r.note));
-    return `<li class="${isToday && !r ? 'today' : ''}"><span class="d"><span class="wd">${esc(fmt.wd(g.start))}</span>${esc(fmt.day(g.start))}</span><span><span class="ha">${isHome ? 'HOME' : 'AWAY'}</span>${isHome ? 'vs' : 'at'} ${esc(g.opponent)}<span class="sub">${esc(fmt.time(g.start))} · ${rinkHtml}${extra.length ? ' · ' + extra.join(' · ') : ''}</span></span>${right}</li>`;
+    return `<li class="${isToday && !r ? 'today' : ''}"><span class="d"><span class="wd">${esc(fmt.wd(g.start))}</span>${esc(fmt.day(g.start))}</span><span><span class="ha">${isHome ? 'HOME' : 'AWAY'}</span>${isHome ? 'vs' : 'at'} ${esc(g.opponent)}<span class="sub">${esc(fmt.time(g.start))} · ${rinkHtml}${extra.length ? ' · ' + extra.join(' · ') : ''}</span>${goBtn}</span>${right}</li>`;
   }).join('');
 
   $('post').innerHTML = (cfg.playoffs || []).map((p) => `<li><span class="d"><span class="wd">${esc(plainDate(p.date, { weekday: 'short' }))}</span>${esc(plainDate(p.date, { month: 'short', day: 'numeric' }))}</span><span>${esc(p.round)}<span class="sub">${esc(p.detail)}</span></span><span class="tag">If qualified</span></li>`).join('');
