@@ -51,7 +51,10 @@ function render(cfg, standings, db) {
   document.title = `${cfg.display_name} · Check The Tape`;
   $('team-name').textContent = cfg.display_name;
   $('tagline').textContent = cfg.tagline || '';
-  const coaches = cfg.coaches?.length ? ` Coaches: ${cfg.coaches.join(', ').replace(/, ([^,]*)$/, ' and $1')}.` : '';
+  const list = (a) => a.join(', ').replace(/, ([^,]*)$/, ' and $1');
+  const coaches = cfg.head_coach
+    ? ` Head coach ${cfg.head_coach}${cfg.coaches?.length ? `, with assistant coaches ${list(cfg.coaches)}` : ''}.`
+    : (cfg.coaches?.length ? ` Coaches: ${list(cfg.coaches)}.` : '');
   $('coop').textContent = cfg.coop_schools?.length
     ? `The co-op team brings together players from ${cfg.coop_schools.join(', ').replace(/, ([^,]*)$/, ' and $1')}.${coaches}`
     : coaches.trim();
@@ -111,7 +114,7 @@ function render(cfg, standings, db) {
     return `<li class="${isToday && !r ? 'today' : ''}"><span class="d"><span class="wd">${esc(fmt.wd(g.start))}</span>${esc(fmt.day(g.start))}</span><span><span class="ha">${isHome ? 'HOME' : 'AWAY'}</span>${isHome ? 'vs' : 'at'} ${esc(g.opponent)}<span class="sub">${esc(fmt.time(g.start))} · ${rinkHtml}${extra.length ? ' · ' + extra.join(' · ') : ''}</span>${goBtn}</span>${right}</li>`;
   }).join('');
 
-  $('post').innerHTML = (cfg.playoffs || []).map((p) => `<li><span class="d"><span class="wd">${esc(plainDate(p.date, { weekday: 'short' }))}</span>${esc(plainDate(p.date, { month: 'short', day: 'numeric' }))}</span><span>${esc(p.round)}<span class="sub">${esc(p.detail)}</span></span><span class="tag">If qualified</span></li>`).join('');
+  $('post').innerHTML = (cfg.playoffs || []).map((p) => `<li><span class="d"><span class="wd">${esc(plainDate(p.date, { weekday: 'short' }))}</span>${esc(plainDate(p.date, { month: 'short', day: 'numeric' }))}</span><span>${esc(p.round)}<span class="sub">${esc(p.detail)}</span>${p.rink_address ? `<a class="go" href="${esc(mapsUrl(p.rink_address))}" target="_blank" rel="noopener">Directions</a>` : ''}</span><span class="tag">If qualified</span></li>`).join('');
 
   // Record: from results when the database is reachable, else from standings
   if (db) {

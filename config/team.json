@@ -15,7 +15,8 @@
   ],
   "coaches": [
     "Tim Melvin",
-    "Sarah Pomerleau"
+    "Brian Langlais",
+    "Matt Atwood"
   ],
   "colors": {
     "primary": "#0b3d91",
@@ -200,22 +201,27 @@
     {
       "date": "2027-02-03",
       "round": "Quarterfinals",
-      "detail": "Time and site TBD"
+      "detail": "At the higher seed, time TBD",
+      "rink_address": null
     },
     {
       "date": "2027-02-06",
-      "round": "Semifinals",
-      "detail": "2:00 or 4:15 PM"
+      "round": "North semifinals",
+      "detail": "Norway Savings Bank Arena, Auburn, time TBD",
+      "rink_address": "Norway Savings Bank Arena, Auburn, ME"
     },
     {
       "date": "2027-02-10",
       "round": "Regional final",
-      "detail": "4:30 or 7:00 PM"
+      "detail": "Norway Savings Bank Arena, Auburn, time TBD",
+      "rink_address": "Norway Savings Bank Arena, Auburn, ME"
     },
     {
       "date": "2027-02-13",
-      "round": "State final",
-      "detail": "Time and site TBD"
+      "round": "State championship",
+      "detail": "Troubh Ice Arena, Portland, time TBD",
+      "rink_address": "Troubh Ice Arena, Portland, ME"
     }
-  ]
+  ],
+  "head_coach": "Sarah Pomerleau"
 }
