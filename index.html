@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check The Tape</title>
+<meta name="description" content="An unofficial fan page with standings, schedule, results and news.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="banner" id="offline" hidden>Scores are temporarily unavailable. The schedule and standings below are still current.</div>
+
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <span class="unofficial">Unofficial fan page</span>
+      <h1 id="team-name">Loading…</h1>
+      <p id="tagline"></p>
+      <p class="coop" id="coop"></p>
+    </div>
+    <div class="board" aria-label="Season scoreboard">
+      <div class="row">
+        <div class="cell"><div class="k">Record</div><div class="num" id="record">–</div></div>
+        <div class="cell"><div class="k" id="rank-label">Heal rank</div><div class="num" id="rank">–</div></div>
+        <div class="cell"><div class="k">Tourney index</div><div class="num" id="ti">–</div></div>
+      </div>
+      <div class="next">
+        <div><span>Next game</span><div class="num"><span class="glow" aria-hidden="true">●</span> <span id="nx">See schedule</span></div><span id="nx2"></span></div>
+        <div style="align-self:end"><span id="nleft"></span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="standings">
+  <div class="wrap grid2">
+    <div>
+      <h2>Where they stand</h2>
+      <p class="lede" id="standings-lede"></p>
+      <table>
+        <thead><tr><th>#</th><th>Team</th><th class="r">W-L-T</th><th class="r">TI</th></tr></thead>
+        <tbody id="tbl"></tbody>
+      </table>
+      <p class="note" id="standings-note"></p>
+      <details>
+        <summary>How Heal Points work</summary>
+        <p>Each win earns points based on the class of the team you beat. A team's tournament index is mostly about who it beat, not only how many games it won. Beating teams with strong records counts for more. That's why two teams with the same record can sit far apart in the standings.</p>
+        <p style="margin:0">The MPA uses the final index to decide who makes the regional tournament and where each team is seeded.</p>
+      </details>
+    </div>
+    <div id="schedule">
+      <h2>Schedule &amp; results</h2>
+      <p class="lede" id="schedule-lede"></p>
+      <ul class="games" id="games"></ul>
+      <h3 style="font-size:24px;margin:22px 0 4px">Playoffs, if they qualify</h3>
+      <ul class="games" id="post"></ul>
+      <div class="watch" id="watch"></div>
+      <p class="note" id="stream-note"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="news">
+  <div class="wrap">
+    <h2>Highlights</h2>
+    <p class="lede">Moments worth remembering from this season.</p>
+    <div class="hl" id="hl"></div>
+    <h2>In the news</h2>
+    <p class="lede">Coverage of the team. Links go to the original articles. Some newspaper sites limit free articles each month.</p>
+    <div class="cards" id="news-cards"></div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>An unofficial fan page, not run by the school or the Maine Principals’ Association. Standings come from the MPA. Scores come from news coverage and from fans at the game; a score marked “Fan report” hasn’t been confirmed yet.</p>
+    <p id="takedown"></p>
+    <p id="ad"></p>
+    <p id="updated"></p>
+  </div>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

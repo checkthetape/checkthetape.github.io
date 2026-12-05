@@ -1,2 +1,11 @@
-# checkthetape.github.io
-check the tape - apps for your local sports team
+# Check The Tape
+
+An unofficial fan page for a high school team: standings, schedule, results, highlights and news in one link. Live at https://checkthetape.github.io.
+
+- `index.html`, `css/`, `js/app.js`: the page.
+- `js/data.js`: every database call. Reads use the public (publishable) key only.
+- `config/team.json`: everything team-specific (name, colours, schools, coaches, schedule, MPA ids). Change this to follow a different team or season.
+- `data/standings.json`: MPA Heal Point standings snapshot (to be refreshed by a scheduled job).
+- `supabase/migrations/`: database tables and row-level security.
+
+Not run by any school or by the Maine Principals’ Association.
