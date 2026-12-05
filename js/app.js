@@ -102,10 +102,10 @@ function render(cfg, standings, db) {
     const extra = [];
     if (r?.goals?.length) extra.push(`Goals: ${r.goals.map((x) => esc(x.scorer)).join(', ')}`);
     if (r?.note) extra.push(esc(r.note));
-    return `<li class="${isToday && !r ? 'today' : ''}"><span class="d">${esc(fmt.day(g.start))}</span><span><span class="ha">${isHome ? 'HOME' : 'AWAY'}</span>${isHome ? 'vs' : 'at'} ${esc(g.opponent)}<span class="sub">${esc(fmt.wd(g.start))} ${esc(fmt.time(g.start))} · ${rinkHtml}${extra.length ? ' · ' + extra.join(' · ') : ''}</span></span>${right}</li>`;
+    return `<li class="${isToday && !r ? 'today' : ''}"><span class="d"><span class="wd">${esc(fmt.wd(g.start))}</span>${esc(fmt.day(g.start))}</span><span><span class="ha">${isHome ? 'HOME' : 'AWAY'}</span>${isHome ? 'vs' : 'at'} ${esc(g.opponent)}<span class="sub">${esc(fmt.time(g.start))} · ${rinkHtml}${extra.length ? ' · ' + extra.join(' · ') : ''}</span></span>${right}</li>`;
   }).join('');
 
-  $('post').innerHTML = (cfg.playoffs || []).map((p) => `<li><span class="d">${esc(plainDate(p.date, { month: 'short', day: 'numeric' }))}</span><span>${esc(p.round)}<span class="sub">${esc(plainDate(p.date, { weekday: 'short' }))} · ${esc(p.detail)}</span></span><span class="tag">If qualified</span></li>`).join('');
+  $('post').innerHTML = (cfg.playoffs || []).map((p) => `<li><span class="d"><span class="wd">${esc(plainDate(p.date, { weekday: 'short' }))}</span>${esc(plainDate(p.date, { month: 'short', day: 'numeric' }))}</span><span>${esc(p.round)}<span class="sub">${esc(p.detail)}</span></span><span class="tag">If qualified</span></li>`).join('');
 
   // Record: from results when the database is reachable, else from standings
   if (db) {

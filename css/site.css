@@ -50,6 +50,7 @@ summary{cursor:pointer;font-weight:600;min-height:28px}
 .games{list-style:none;margin:0;padding:0}
 .games li{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
 .games .d{font-family:"Saira Condensed",sans-serif;font-weight:800;font-size:20px;white-space:nowrap}
+.games .wd{display:block;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);line-height:1.1}
 .games .res{white-space:nowrap;font-weight:700;text-align:right}
 .games .res small{display:block;font-weight:600;font-size:12px;color:var(--soft)}
 .L{color:var(--red)}.W,.OTW,.SOW{color:var(--green)}.OTL,.SOL{color:var(--red)}
