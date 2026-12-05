@@ -1,0 +1,45 @@
+{
+  "season": "2026-27",
+  "region": "North",
+  "source": "https://www.mpa.cc/TournamentCentralRankings.aspx?TournamentID=108&DivisionID=41&LeagueID=-1",
+  "fetched_at": "2026-12-05T17:00:00Z",
+  "note": "Hand-copied snapshot; the scheduled scrape replaces this file.",
+  "rows": [
+    {
+      "rank": 1,
+      "team": "Black Tigers",
+      "record": "4-0-0",
+      "ti": 6.728
+    },
+    {
+      "rank": 2,
+      "team": "Red Hornets (Edward Little co-op)",
+      "record": "4-0-0",
+      "ti": 6.728
+    },
+    {
+      "rank": 3,
+      "team": "Yarmouth/Freeport",
+      "record": "2-1-0",
+      "ti": 4.259
+    },
+    {
+      "rank": 4,
+      "team": "Penobscot",
+      "record": "2-2-0",
+      "ti": 1.111
+    },
+    {
+      "rank": 5,
+      "team": "Brunswick",
+      "record": "1-1-0",
+      "ti": 0.556
+    },
+    {
+      "rank": 6,
+      "team": "Blue Devils (Lewiston co-op)",
+      "record": "0-3-0",
+      "ti": 0
+    }
+  ]
+}

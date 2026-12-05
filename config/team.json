@@ -1,0 +1,221 @@
+{
+  "sport": "hockey",
+  "season": "2026-27",
+  "team_key": "lewiston-coop",
+  "display_name": "Lewiston Blue Devils Girls Hockey",
+  "short_name": "Blue Devils",
+  "tagline": "Standings, schedule and news for the 2026–27 season, in one place for families and fans.",
+  "coop_schools": [
+    "Lewiston",
+    "Lisbon",
+    "Monmouth",
+    "Morse",
+    "Mt. Ararat",
+    "Oak Hill"
+  ],
+  "coaches": [
+    "Tim Melvin",
+    "Sarah Pomerleau"
+  ],
+  "colors": {
+    "primary": "#0b3d91",
+    "deep": "#062657",
+    "accent": "#5ee0ff"
+  },
+  "home_rink": {
+    "name": "The Colisée",
+    "address": "190 Birch St, Lewiston, ME"
+  },
+  "timezone": "America/New_York",
+  "mpa": {
+    "tournament_id": 108,
+    "division_id": 41,
+    "region": "North",
+    "team_name": "Blue Devils (Lewiston co-op)",
+    "standings_url": "https://www.mpa.cc/TournamentCentralRankings.aspx?TournamentID=108&DivisionID=41&LeagueID=-1"
+  },
+  "links": {
+    "stream": "https://www.nfhsnetwork.com",
+    "stream_note": "The school streams games on the NFHS Network “whenever possible.” Search for Lewiston High School there.",
+    "tickets": "https://gofan.co"
+  },
+  "athletic_director": {
+    "name": "Jason Fuller",
+    "email": "jfuller@lewistonpublicschools.org",
+    "phone": "207-795-4190 ext. 2211",
+    "social": "@LHSBlueDevils"
+  },
+  "contact_email": "",
+  "supabase": {
+    "url": "https://bgyiyjcddpyzljcwjnyu.supabase.co",
+    "publishable_key": "sb_publishable_3d3pLL02CFu-PxSKiprOPg_gQ3jJhma"
+  },
+  "schedule": [
+    {
+      "starts_at": "2026-11-21T23:30:00Z",
+      "home_away": "away",
+      "opponent": "Penobscot",
+      "rink_name": "Penobscot Ice Arena",
+      "rink_address": "Penobscot Ice Arena, Brewer, ME",
+      "game_type": "regular"
+    },
+    {
+      "starts_at": "2026-11-25T18:40:00Z",
+      "home_away": "away",
+      "opponent": "Falmouth/Scarborough",
+      "rink_name": "Family Ice",
+      "rink_address": "Family Ice Center, Falmouth, ME",
+      "game_type": "regular"
+    },
+    {
+      "starts_at": "2026-12-02T23:10:00Z",
+      "home_away": "home",
+      "opponent": "Gorham co-op",
+      "rink_name": "The Colisée",
+      "rink_address": "190 Birch St, Lewiston, ME",
+      "game_type": "regular"
+    },
+    {
+      "starts_at": "2026-12-05T17:00:00Z",
+      "home_away": "away",
+      "opponent": "York co-op",
+      "rink_name": "Rochester, NH",
+      "rink_address": "63A Lowell St, Rochester, NH",
+      "game_type": "regular"
+    },
+    {
+      "starts_at": "2026-12-11T01:00:00Z",
+      "home_away": "away",
+      "opponent": "Portland co-op",
+      "rink_name": "Troubh Ice Arena",
+      "rink_address": "Troubh Ice Arena, Portland, ME",
+      "game_type": "regular"
+    },
+    {
+      "starts_at": "2026-12-12T22:00:00Z",
+      "home_away": "away",
+      "opponent": "Greely/GNG",
+      "rink_name": "Family Ice",
+      "rink_address": "Family Ice Center, Falmouth, ME",
+      "game_type": "regular"
+    },
+    {
+      "starts_at": "2026-12-16T23:10:00Z",
+      "home_away": "home",
+      "opponent": "Black Tigers",
+      "rink_name": "The Colisée",
+      "rink_address": "190 Birch St, Lewiston, ME",
+      "game_type": "regular"
+    },
+    {
+      "starts_at": "2026-12-23T23:10:00Z",
+      "home_away": "home",
+      "opponent": "Red Hornets (Edward Little co-op)",
+      "rink_name": "The Colisée",
+      "rink_address": "190 Birch St, Lewiston, ME",
+      "game_type": "regular"
+    },
+    {
+      "starts_at": "2026-12-29T22:10:00Z",
+      "home_away": "away",
+      "opponent": "Black Tigers",
+      "rink_name": "Hallowell",
+      "rink_address": "203 Whitten Rd, Hallowell, ME",
+      "game_type": "regular"
+    },
+    {
+      "starts_at": "2027-01-04T22:15:00Z",
+      "home_away": "away",
+      "opponent": "Brunswick",
+      "rink_name": "Brunswick",
+      "rink_address": "27 Watson Dr, Brunswick, ME",
+      "game_type": "regular"
+    },
+    {
+      "starts_at": "2027-01-06T23:10:00Z",
+      "home_away": "home",
+      "opponent": "Cheverus co-op",
+      "rink_name": "The Colisée",
+      "rink_address": "190 Birch St, Lewiston, ME",
+      "game_type": "regular"
+    },
+    {
+      "starts_at": "2027-01-09T23:15:00Z",
+      "home_away": "away",
+      "opponent": "Red Hornets (Edward Little co-op)",
+      "rink_name": "Norway Savings Bank Arena",
+      "rink_address": "Norway Savings Bank Arena, Auburn, ME",
+      "game_type": "regular"
+    },
+    {
+      "starts_at": "2027-01-11T21:10:00Z",
+      "home_away": "home",
+      "opponent": "Greely/GNG",
+      "rink_name": "The Colisée",
+      "rink_address": "190 Birch St, Lewiston, ME",
+      "game_type": "regular"
+    },
+    {
+      "starts_at": "2027-01-13T22:00:00Z",
+      "home_away": "home",
+      "opponent": "Penobscot",
+      "rink_name": null,
+      "rink_address": null,
+      "game_type": "regular"
+    },
+    {
+      "starts_at": "2027-01-20T23:10:00Z",
+      "home_away": "home",
+      "opponent": "Biddeford/TA/Kenn/Wells",
+      "rink_name": "The Colisée",
+      "rink_address": "190 Birch St, Lewiston, ME",
+      "game_type": "regular"
+    },
+    {
+      "starts_at": "2027-01-23T21:00:00Z",
+      "home_away": "away",
+      "opponent": "Yarmouth/Freeport",
+      "rink_name": "Yarmouth",
+      "rink_address": "148 Main St, Yarmouth, ME",
+      "game_type": "regular"
+    },
+    {
+      "starts_at": "2027-01-27T23:10:00Z",
+      "home_away": "home",
+      "opponent": "York co-op",
+      "rink_name": "The Colisée",
+      "rink_address": "190 Birch St, Lewiston, ME",
+      "game_type": "regular"
+    },
+    {
+      "starts_at": "2027-01-30T17:00:00Z",
+      "home_away": "home",
+      "opponent": "Brunswick",
+      "rink_name": "The Colisée",
+      "rink_address": "190 Birch St, Lewiston, ME",
+      "game_type": "regular"
+    }
+  ],
+  "playoffs": [
+    {
+      "date": "2027-02-03",
+      "round": "Quarterfinals",
+      "detail": "Time and site TBD"
+    },
+    {
+      "date": "2027-02-06",
+      "round": "Semifinals",
+      "detail": "2:00 or 4:15 PM"
+    },
+    {
+      "date": "2027-02-10",
+      "round": "Regional final",
+      "detail": "4:30 or 7:00 PM"
+    },
+    {
+      "date": "2027-02-13",
+      "round": "State final",
+      "detail": "Time and site TBD"
+    }
+  ]
+}

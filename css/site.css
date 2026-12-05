@@ -1,0 +1,83 @@
+/* Check The Tape — design carried over from the prototype.
+   Team colours are set from config/team.json at load (see js/app.js). */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08101f);--ink:light-dark(#0c1a33,#e9f0fb);--soft:light-dark(#4b5b78,#a9b6cc);--blue:#0b3d91;--deep:#062657;--ice:light-dark(#eef5fc,#0f1c33);--line:light-dark(#d5e1ef,#22324d);--cyan:#5ee0ff;--red:light-dark(#c8102e,#ff6b7d);--green:light-dark(#1a8a4a,#4cd98a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Saira Condensed","Arial Narrow",sans-serif;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,36px);line-height:1.05;margin:0 0 6px}
+a{color:inherit}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--soft);margin:0 0 18px;max-width:62ch}
+.note{font-size:14px;color:var(--soft);margin-top:12px}
+.banner{background:#fff4d6;color:#5a4300;padding:10px max(5vw,16px);font-size:14px;text-align:center}
+.banner[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Header and scoreboard */
+.top{background:linear-gradient(180deg,var(--blue),var(--deep));color:#fff}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,48px);align-items:center}
+.top h1{font-size:clamp(40px,6vw,64px);line-height:1;margin:0 0 12px;font-weight:800}
+.top p{margin:0 0 10px;color:#d6e4ff;max-width:46ch}
+.unofficial{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.14);border-radius:99px;padding:3px 10px;margin-bottom:12px}
+.coop{font-size:15px}
+.board{background:#03122c;border:3px solid #1d3f7a;border-radius:14px;padding:18px;box-shadow:inset 0 0 0 2px #000,0 18px 40px -20px #000}
+.board .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cell{background:#000b1f;border-radius:8px;padding:10px 8px;text-align:center}
+.cell .k{font-size:13px;color:#8fb0e6}
+.cell .num{font-size:clamp(38px,6vw,58px);font-weight:800;color:var(--cyan);line-height:1;text-shadow:0 0 14px rgba(94,224,255,.45)}
+.cell small{font-size:.5em;color:#8fb0e6}
+.next{margin-top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;background:#000b1f;border-radius:8px;padding:12px 14px}
+.next .num{font-size:28px;color:#fff;font-weight:800}
+.next span{color:#8fb0e6;font-size:14px}
+.glow{color:var(--cyan);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+@media(max-width:760px){.top .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* Standings and schedule */
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:13px;color:var(--soft);font-weight:600;text-align:left;border-bottom:2px solid var(--line);padding:8px 6px}
+td{padding:10px 6px;border-bottom:1px solid var(--line)}
+td.r,th.r{text-align:right;white-space:nowrap}
+tr.us td{background:color-mix(in srgb,var(--blue) 14%,transparent);font-weight:700}
+tr.us td:first-child{box-shadow:inset 4px 0 0 var(--blue)}
+.bar{height:8px;border-radius:4px;background:var(--line);margin-top:4px}
+.bar i{display:block;height:100%;border-radius:4px;background:var(--blue)}
+details{margin-top:14px;background:var(--ice);border-radius:10px;padding:12px 14px}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+.games{list-style:none;margin:0;padding:0}
+.games li{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.games .d{font-family:"Saira Condensed",sans-serif;font-weight:800;font-size:20px;white-space:nowrap}
+.games .res{white-space:nowrap;font-weight:700;text-align:right}
+.games .res small{display:block;font-weight:600;font-size:12px;color:var(--soft)}
+.L{color:var(--red)}.W,.OTW,.SOW{color:var(--green)}.OTL,.SOL{color:var(--red)}
+.games .sub{display:block;font-size:14px;color:var(--soft)}
+.games .sub a{color:var(--soft)}
+.games .ha{font-size:13px;font-weight:700;color:var(--blue);margin-right:6px}
+@media(prefers-color-scheme:dark){.games .ha{color:var(--cyan)}}
+.tag{font-size:13px;background:var(--ice);border-radius:99px;padding:2px 9px;white-space:nowrap}
+.today .tag{background:var(--cyan);color:#03122c;font-weight:700}
+.today{background:color-mix(in srgb,var(--cyan) 10%,transparent)}
+.watch{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.watch a{background:var(--blue);color:#fff;text-decoration:none;font-weight:600;border-radius:10px;padding:0 16px;min-height:44px;display:flex;align-items:center}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.games li{grid-template-columns:4.6em minmax(0,1fr)}.games li>:last-child{grid-column:2;text-align:left}}
+
+/* Highlights and news */
+.alt{background:var(--ice)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card b{font-size:17px;line-height:1.3}
+.card .src{font-size:13px;color:var(--soft)}
+.card a{font-weight:600;margin-top:auto;padding-top:6px;min-height:44px;display:flex;align-items:center}
+.hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:14px;margin-bottom:28px}
+.hl .card{background:var(--deep);color:#fff;border-color:var(--deep)}
+.hl .card .src{color:#a9c2ee}
+.hl .big{font-family:"Saira Condensed",sans-serif;font-weight:800;font-size:30px;color:var(--cyan);line-height:1}
+.empty{color:var(--soft);font-style:italic}
+
+footer{background:var(--deep);color:#c9d8f2;font-size:14px}
+footer p{margin:0 0 8px;max-width:80ch}
+footer a{color:#fff}
