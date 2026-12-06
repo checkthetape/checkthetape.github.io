@@ -2,87 +2,190 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Check The Tape</title>
 <meta name="description" content="An unofficial fan page with standings, schedule, results and news.">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1f4d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
+<!-- Icon set: original line icons on a 24px grid, 2px stroke, drawn for this site.
+     Nothing here is traced from or based on any school or team mark.
+     Use: <svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg> -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <defs>
+    <symbol id="i-tape" viewBox="0 0 24 24"><circle cx="10" cy="11" r="7.5"/><circle cx="10" cy="11" r="2.8"/><path d="M10 18.5h11.5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+    <symbol id="i-rink" viewBox="0 0 24 24"><path d="M12 21.5s-7-6.1-7-11.6a7 7 0 0 1 14 0c0 5.5-7 11.6-7 11.6z"/><circle cx="12" cy="9.8" r="2.6"/></symbol>
+    <symbol id="i-directions" viewBox="0 0 24 24"><path d="M12 2.5 21.5 12 12 21.5 2.5 12z"/><path d="M9 15v-2.5A1.5 1.5 0 0 1 10.5 11H15"/><path d="m13 9 2 2-2 2"/></symbol>
+    <symbol id="i-score" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="13" rx="2.5"/><rect x="5.5" y="8" width="4.5" height="6" rx="1"/><rect x="14" y="8" width="4.5" height="6" rx="1"/><path d="M12 9.5v.01M12 12.5v.01M7 17.5V21M17 17.5V21"/></symbol>
+    <symbol id="i-goal" viewBox="0 0 24 24"><path d="M3 19V8.5A3.5 3.5 0 0 1 6.5 5h11A3.5 3.5 0 0 1 21 8.5V19"/><path d="M2 19h20M9 5v14M15 5v14M3 12h18"/></symbol>
+    <symbol id="i-goalie" viewBox="0 0 24 24"><path d="M6 7c0-2.6 2.7-4 6-4s6 1.4 6 4v6c0 4.2-3 7.2-6 8-3-.8-6-3.8-6-8z"/><path d="M9 10h6M9 13.5h6M12 10v8"/></symbol>
+    <symbol id="i-assist" viewBox="0 0 24 24"><path d="M16 2.5 9 17a3 3 0 0 1-2.7 1.7H2.5"/><path d="M2.5 15.5v3.2"/><circle cx="18.5" cy="18.5" r="2.5"/></symbol>
+    <symbol id="i-puck" viewBox="0 0 24 24"><ellipse cx="12" cy="9.5" rx="8.5" ry="3.5"/><path d="M3.5 9.5V14c0 1.9 3.8 3.5 8.5 3.5s8.5-1.6 8.5-3.5V9.5"/></symbol>
+    <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 4.5h13v14a2.5 2.5 0 0 0 2.5 2.5h-13A2.5 2.5 0 0 1 4 18.5z"/><path d="M17 8.5h3.5v10a2.5 2.5 0 0 1-2.5 2.5M7.5 8.5h6M7.5 12h6M7.5 15.5h4"/></symbol>
+    <symbol id="i-highlight" viewBox="0 0 24 24"><path d="m12 3 2.6 5.5 6 .8-4.4 4.1 1.1 6L12 16.5l-5.3 2.9 1.1-6-4.4-4.1 6-.8z"/></symbol>
+    <symbol id="i-standings" viewBox="0 0 24 24"><path d="M3 20.5h18M5.5 20.5V14h4v6.5M10 20.5V8h4v12.5M14.5 20.5V11h4v9.5"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 7h18v3.5a1.5 1.5 0 0 0 0 3V17H3v-3.5a1.5 1.5 0 0 0 0-3z"/><path d="M14.5 7v2M14.5 11v2M14.5 15v2"/></symbol>
+    <symbol id="i-stream" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/><path d="M10.2 8v5l4.3-2.5z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 3.5h10V9a5 5 0 0 1-10 0z"/><path d="M7 5.5H4a3 3 0 0 0 3.2 4M17 5.5h3a3 3 0 0 1-3.2 4M12 14v4M8 21h8M9.5 18h5"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-7.5 9 7.5"/><path d="M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/></symbol>
+    <symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M7.5 18v3M16.5 18v3M8 14.5h.01M16 14.5h.01"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.01"/></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
+    <symbol id="i-whistle" viewBox="0 0 24 24"><circle cx="8.5" cy="14.5" r="5.5"/><path d="M8.5 9H21v4.5h-7.2M6 4.5l1 2M11 3.5v2.5"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#games">Skip to games</a>
 <div class="banner" id="offline" hidden>Scores are temporarily unavailable. The schedule and standings below are still current.</div>
 
-<header class="band top">
+<header class="hero">
   <div class="wrap">
-    <div>
-      <span class="unofficial">Unofficial fan page</span>
-      <h1 id="team-name">Loading…</h1>
-      <p id="tagline"></p>
-      <p class="coop" id="coop"></p>
+    <div class="topbar">
+      <span class="brand"><svg class="i" aria-hidden="true"><use href="#i-tape"/></svg>Check The Tape</span>
+      <span class="chip chip-silver">Unofficial fan page</span>
     </div>
-    <div class="board" aria-label="Season scoreboard">
-      <div class="row">
-        <div class="cell"><div class="k">Record</div><div class="num" id="record">–</div></div>
-        <div class="cell"><div class="k" id="rank-label">Heal rank</div><div class="num" id="rank">–</div></div>
-        <div class="cell"><div class="k">Tourney index</div><div class="num" id="ti">–</div></div>
-      </div>
-      <div class="next">
-        <div><span>Next game</span><div class="num"><span class="glow" aria-hidden="true">●</span> <span id="nx">See schedule</span></div><span id="nx2"></span></div>
-        <div style="align-self:end"><span id="nleft"></span></div>
-      </div>
-    </div>
+    <h1 id="team-name">Loading…</h1>
+    <p class="tagline" id="tagline"></p>
+
+    <dl class="board" aria-label="Season at a glance">
+      <div class="stat"><dt>Record</dt><dd class="num" id="record">–</dd></div>
+      <div class="stat"><dt id="rank-label">Heal rank</dt><dd class="num" id="rank">–</dd></div>
+      <div class="stat"><dt>Tourney index</dt><dd class="num" id="ti">–</dd></div>
+    </dl>
+
+    <article class="card next-card" id="next-card" aria-labelledby="next-h">
+      <h2 class="eyebrow" id="next-h"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>Next game</h2>
+      <div id="next-body"><p class="muted">See the schedule below.</p></div>
+    </article>
   </div>
 </header>
 
-<main>
-<section class="band" id="standings">
-  <div class="wrap grid2">
-    <div>
-      <h2>Where they stand</h2>
-      <p class="lede" id="standings-lede"></p>
+<nav class="jump" aria-label="Sections">
+  <ul class="wrap">
+    <li><a href="#games"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>Games</a></li>
+    <li><a href="#results"><svg class="i" aria-hidden="true"><use href="#i-score"/></svg>Results</a></li>
+    <li><a href="#standings"><svg class="i" aria-hidden="true"><use href="#i-standings"/></svg>Standings</a></li>
+    <li><a href="#highlights"><svg class="i" aria-hidden="true"><use href="#i-highlight"/></svg>Highlights</a></li>
+    <li><a href="#news"><svg class="i" aria-hidden="true"><use href="#i-news"/></svg>News</a></li>
+    <li><a href="#watch"><svg class="i" aria-hidden="true"><use href="#i-stream"/></svg>Watch</a></li>
+  </ul>
+</nav>
+
+<main class="wrap stack">
+  <section class="section" id="games" aria-labelledby="games-h">
+    <div class="section-head">
+      <span class="badge" aria-hidden="true"><svg class="i"><use href="#i-calendar"/></svg></span>
+      <h2 id="games-h">Coming up</h2>
+    </div>
+    <p class="hint">Soonest first. Swipe or use the arrows.</p>
+    <div id="upcoming"></div>
+    <dl class="facts" id="home-rink"></dl>
+  </section>
+
+  <section class="section" id="results" aria-labelledby="results-h">
+    <div class="section-head">
+      <span class="badge" aria-hidden="true"><svg class="i"><use href="#i-score"/></svg></span>
+      <h2 id="results-h">Results</h2>
+    </div>
+    <p class="hint">Newest first. “Fan report” means not yet confirmed.</p>
+    <div id="past"></div>
+  </section>
+
+  <section class="section" id="standings" aria-labelledby="standings-h">
+    <div class="section-head">
+      <span class="badge" aria-hidden="true"><svg class="i"><use href="#i-standings"/></svg></span>
+      <h2 id="standings-h">Standings</h2>
+    </div>
+    <div class="card card-flush">
       <table>
-        <thead><tr><th>#</th><th>Team</th><th class="r">W-L-T</th><th class="r">TI</th></tr></thead>
+        <caption id="standings-cap"></caption>
+        <thead><tr><th scope="col">#</th><th scope="col">Team</th><th scope="col" class="r">W-L-T</th><th scope="col" class="r"><abbr title="Tournament index">TI</abbr></th></tr></thead>
         <tbody id="tbl"></tbody>
       </table>
-      <p class="note" id="standings-note"></p>
-      <details>
-        <summary>How Heal Points work</summary>
-        <p>Each win earns points based on the class of the team you beat. A team's tournament index is mostly about who it beat, not only how many games it won. Beating teams with strong records counts for more. That's why two teams with the same record can sit far apart in the standings.</p>
-        <p style="margin:0">The MPA uses the final index to decide who makes the regional tournament and where each team is seeded.</p>
-      </details>
+      <div class="card-foot">
+        <p class="muted" id="standings-asof"></p>
+        <a class="link" id="standings-link" href="#" target="_blank" rel="noopener">Official MPA standings<svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a>
+      </div>
     </div>
-    <div id="schedule">
-      <h2>Schedule &amp; results</h2>
-      <p class="lede" id="schedule-lede"></p>
-      <ul class="games" id="games"></ul>
-      <h3 style="font-size:24px;margin:22px 0 4px">Playoffs, if they qualify</h3>
-      <ul class="games" id="post"></ul>
-      <div class="watch" id="watch"></div>
-      <p class="note" id="stream-note"></p>
-    </div>
-  </div>
-</section>
+    <details class="card explain">
+      <summary><svg class="i" aria-hidden="true"><use href="#i-info"/></svg>How Heal Points work</summary>
+      <ul class="points">
+        <li>A win earns points based on the class of the team you beat.</li>
+        <li>So the index is mostly about <strong>who</strong> you beat, not only how many.</li>
+        <li>Two teams with the same record can sit far apart.</li>
+        <li>The final index decides who makes the regional tournament and the seeds.</li>
+        <li>Early-season numbers jump around a lot.</li>
+      </ul>
+    </details>
+  </section>
 
-<section class="band alt" id="news">
-  <div class="wrap">
-    <h2>Highlights</h2>
-    <p class="lede">Moments worth remembering from this season.</p>
-    <div class="hl" id="hl"></div>
-    <h2>In the news</h2>
-    <p class="lede">Coverage of the team. Links go to the original articles. Some newspaper sites limit free articles each month.</p>
-    <div class="cards" id="news-cards"></div>
-  </div>
-</section>
+  <section class="section" id="playoffs" aria-labelledby="playoffs-h">
+    <div class="section-head">
+      <span class="badge" aria-hidden="true"><svg class="i"><use href="#i-trophy"/></svg></span>
+      <h2 id="playoffs-h">Playoffs, if they qualify</h2>
+    </div>
+    <ol class="card card-flush path" id="post"></ol>
+  </section>
+
+  <section class="section" id="highlights" aria-labelledby="hl-h">
+    <div class="section-head">
+      <span class="badge" aria-hidden="true"><svg class="i"><use href="#i-highlight"/></svg></span>
+      <h2 id="hl-h">Highlights</h2>
+    </div>
+    <div id="hl"></div>
+  </section>
+
+  <section class="section" id="news" aria-labelledby="news-h">
+    <div class="section-head">
+      <span class="badge" aria-hidden="true"><svg class="i"><use href="#i-news"/></svg></span>
+      <h2 id="news-h">In the news</h2>
+    </div>
+    <p class="hint">Links open the original article. Some sites limit free reads.</p>
+    <div id="news-cards"></div>
+  </section>
+
+  <section class="section" id="watch" aria-labelledby="watch-h">
+    <div class="section-head">
+      <span class="badge" aria-hidden="true"><svg class="i"><use href="#i-stream"/></svg></span>
+      <h2 id="watch-h">Watch and tickets</h2>
+    </div>
+    <div class="card">
+      <div class="actions" id="watch-links"></div>
+      <p class="muted" id="stream-note"></p>
+    </div>
+  </section>
+
+  <section class="section" id="team" aria-labelledby="team-h">
+    <div class="section-head">
+      <span class="badge" aria-hidden="true"><svg class="i"><use href="#i-team"/></svg></span>
+      <h2 id="team-h">The team</h2>
+    </div>
+    <dl class="card facts" id="team-facts"></dl>
+  </section>
 </main>
 
-<footer class="band">
+<footer class="foot">
   <div class="wrap">
-    <p>An unofficial fan page, not run by the school or the Maine Principals’ Association. Standings come from the MPA. Scores come from news coverage and from fans at the game; a score marked “Fan report” hasn’t been confirmed yet.</p>
-    <p id="takedown"></p>
-    <p id="ad"></p>
-    <p id="updated"></p>
+    <p><strong>Unofficial.</strong> Not run by the school or the Maine Principals’ Association.</p>
+    <ul>
+      <li>Standings: MPA Heal Points, copied by hand.</li>
+      <li>Scores: news coverage and fans at the game.</li>
+      <li id="takedown"></li>
+      <li id="ad"></li>
+      <li id="updated"></li>
+    </ul>
   </div>
 </footer>
 
