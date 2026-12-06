@@ -298,11 +298,21 @@ function render(cfg, standings, db) {
 
   // Footer
   const ad = cfg.athletic_director;
-  const contact = cfg.contact_email
-    ? `, or email <a href="mailto:${esc(cfg.contact_email)}">${esc(cfg.contact_email)}</a>`
+  // The project email is stored base64-encoded and only revealed on tap, so
+  // address-harvesting bots that read the page or the config don't pick it up.
+  const contact = cfg.contact_email_b64
+    ? `, or email us (<button type="button" class="linkish" id="show-email">show email</button>)`
     : '';
   $('takedown').innerHTML = `Families: to remove a player's name or anything else, <a href="#remove" id="takedown-link">send a removal request</a>${contact}. It goes only to the person who runs this page, and it will come down.`;
   $('takedown-link').addEventListener('click', () => { $('remove-details').open = true; });
+  $('show-email')?.addEventListener('click', (e) => {
+    const addr = atob(cfg.contact_email_b64);
+    const a = document.createElement('a');
+    a.href = `mailto:${addr}`;
+    a.textContent = addr;
+    e.currentTarget.replaceWith(a);
+    a.focus();
+  });
   if (ad) $('ad').innerHTML = `School athletics (not this page): athletic director ${esc(ad.name)}, <a href="mailto:${esc(ad.email)}">${esc(ad.email)}</a>, ${esc(ad.phone)}${ad.social ? ` · ${esc(ad.social)}` : ''}`;
   $('updated').textContent = asOf ? `Standings last updated ${asOf}.` : '';
 }
@@ -338,8 +348,8 @@ function wireRemovalForm(cfg) {
       status.textContent = 'Sent. Thank you. You’ll hear back at the contact you gave.';
     } catch {
       status.classList.add('err');
-      status.textContent = cfg.contact_email
-        ? `That didn’t send. Please try again, or email ${cfg.contact_email}.`
+      status.textContent = cfg.contact_email_b64
+        ? 'That didn’t send. Please try again, or use “show email” at the bottom of the page.'
         : 'That didn’t send. Please try again in a few minutes.';
     } finally {
       btn.disabled = false;

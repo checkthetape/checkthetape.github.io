@@ -239,3 +239,4 @@ tr.us .bar i{background:var(--accent-fill)}
 .form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .form-status{margin:0;font-weight:600}
 .form-status.err{color:var(--loss)}
+.linkish{font:inherit;color:#fff;text-decoration:underline;background:none;border:0;padding:0;cursor:pointer;min-height:24px}
