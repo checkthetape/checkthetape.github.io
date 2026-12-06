@@ -46,7 +46,7 @@
     "phone": "207-795-4190 ext. 2211",
     "social": "@LHSBlueDevils"
   },
-  "contact_email": "",
+  "contact_email_b64": "Y2hlY2t0aGV0YXBlLm1lQGdtYWlsLmNvbQ==",
   "supabase": {
     "url": "https://bgyiyjcddpyzljcwjnyu.supabase.co",
     "publishable_key": "sb_publishable_3d3pLL02CFu-PxSKiprOPg_gQ3jJhma"

@@ -58,3 +58,25 @@ export async function loadSeasonData(cfg) {
     return null;
   }
 }
+
+// Sends a removal request. Anyone can send one; row-level security means
+// only the owner can ever read it back, so we ask for no row in return.
+export async function sendRemovalRequest(cfg, req) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
+  try {
+    const res = await fetch(`${cfg.supabase.url}/rest/v1/removal_requests`, {
+      method: 'POST',
+      headers: {
+        apikey: cfg.supabase.publishable_key,
+        'Content-Type': 'application/json',
+        Prefer: 'return=minimal',
+      },
+      body: JSON.stringify(req),
+      signal: ctrl.signal,
+    });
+    if (!res.ok) throw new Error(`Supabase ${res.status}`);
+  } finally {
+    clearTimeout(timer);
+  }
+}
