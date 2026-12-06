@@ -338,7 +338,9 @@ function wireRemovalForm(cfg) {
       status.textContent = 'Sent. Thank you. You’ll hear back at the contact you gave.';
     } catch {
       status.classList.add('err');
-      status.textContent = 'That didn’t send. Please try again in a few minutes.';
+      status.textContent = cfg.contact_email
+        ? `That didn’t send. Please try again, or email ${cfg.contact_email}.`
+        : 'That didn’t send. Please try again in a few minutes.';
     } finally {
       btn.disabled = false;
     }
