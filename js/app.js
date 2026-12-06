@@ -1,7 +1,7 @@
 // Check The Tape — renders the page from config/team.json, data/standings.json
 // and (when reachable) the database. Nothing team-specific is hard-coded here.
-import { loadConfig, loadStandings, loadSeasonData, sendRemovalRequest } from './data.js?v=20261206a';
-import { autoHighlights } from './highlights.js?v=20261206a';
+import { loadConfig, loadStandings, loadSeasonData, sendRemovalRequest } from './data.js?v=20261206b';
+import { autoHighlights } from './highlights.js?v=20261206b';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -434,6 +434,10 @@ if (jump) {
     const cfg = await loadConfig();
     const [standings, db] = await Promise.all([loadStandings(), loadSeasonData(cfg)]);
     render(cfg, standings, db);
+    // Content arrives after load, so a link to a section (#standings) can't land
+    // on its own; jump there once the page is filled. Otherwise stay at the top.
+    const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView({ block: 'start' });
     wireRemovalForm(cfg);
   } catch (err) {
     console.error(err);

@@ -27,7 +27,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <!-- ?v= makes phones fetch fresh files after a change. Bump it (here and in js/app.js imports) whenever CSS or JS changes. -->
-<link rel="stylesheet" href="css/site.css?v=20261206a">
+<!-- Always open at the top (the next game), not wherever the browser last left off.
+     Browsers restore the old scroll spot before the games load, so it used to land mid-page. -->
+<script>if ('scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
+<link rel="stylesheet" href="css/site.css?v=20261206b">
 <script>
   // Apply a saved light/dark choice before the page paints, so it never flashes.
   try { const t = localStorage.getItem('ctt-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
@@ -249,6 +252,6 @@
   </div>
 </footer>
 
-<script type="module" src="js/app.js?v=20261206a"></script>
+<script type="module" src="js/app.js?v=20261206b"></script>
 </body>
 </html>
