@@ -1,7 +1,7 @@
 // Check The Tape — renders the page from config/team.json, data/standings.json
 // and (when reachable) the database. Nothing team-specific is hard-coded here.
-import { loadConfig, loadStandings, loadSeasonData, sendRemovalRequest } from './data.js?v=20261206b';
-import { autoHighlights } from './highlights.js?v=20261206b';
+import { loadConfig, loadStandings, loadSeasonData, sendRemovalRequest } from './data.js?v=20261206c';
+import { autoHighlights } from './highlights.js?v=20261206c';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -296,6 +296,8 @@ function render(cfg, standings, db) {
   ].filter(Boolean).join('');
 
   // Highlights and news
+  const WINS = new Set(['W', 'OTW', 'SOW']), LOSSES = new Set(['L', 'OTL', 'SOL']);
+  const plural = (n, one) => `${n} ${n === 1 ? one : one + 's'}`;
   const gameById = new Map(games.filter((g) => g.id).map((g) => [g.id, g]));
   // Cards made from official results, plus any entered by hand (for things a
   // score sheet can't show, like a "Player to watch" note). Newest first.
@@ -311,8 +313,23 @@ function render(cfg, standings, db) {
     };
   });
   const hl = [...auto.map((c) => ({ ...c, when: when(c.game) })), ...manual].sort((a, b) => b.date - a.date);
+  // Score-sheet rows under each auto card: the final, every scorer, every
+  // assist and the goalie, with the card's own player in bold.
+  const hlRows = (h) => {
+    const s = h.sheet;
+    if (!s) return '';
+    const mark = (name, text = name) => (name === h.who ? `<b>${esc(text)}</b>` : esc(text));
+    const names = (list) => list.map(({ name, n }) => `<span>${mark(name, n > 1 ? `${name} ${n}` : name)}</span>`).join('');
+    const net = s.goalie && `${mark(s.goalie)}${s.saves != null ? ` · ${plural(s.saves, 'save')}` : ''}`;
+    return `<dl class="hl-rows">${[
+      ['Final', `<span class="res-${WINS.has(s.outcome) ? 'w' : LOSSES.has(s.outcome) ? 'l' : 't'}">${esc(s.final)}</span>`],
+      ['Goals', s.goals.length ? names(s.goals) : 'None'],
+      s.assists.length && ['Assists', names(s.assists)],
+      net && ['In net', net],
+    ].filter(Boolean).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+  };
   $('hl').innerHTML = carousel('Highlights', hl.map((h) =>
-    `<article class="card hl-card ice">${icon('highlight')}<h3 class="big">${esc(h.headline)}</h3>${h.when ? `<span class="when">${esc(h.when)}</span>` : ''}<p>${esc(h.line)}</p></article>`,
+    `<article class="card hl-card ice"><div class="hl-head">${icon('highlight')}<h3 class="big">${esc(h.headline)}</h3></div>${h.when ? `<span class="when">${esc(h.when)}</span>` : ''}<p class="hl-line">${esc(h.line)}</p>${hlRows(h)}</article>`,
   ), db ? 'Highlights show up here after games, from the official score sheet.' : 'Highlights will be back shortly.');
 
   const news = db?.news || [];
