@@ -105,11 +105,17 @@ function render(cfg, standings, db) {
       ? `<a href="${esc(mapsUrl(address))}" target="_blank" rel="noopener">${esc(rink)}</a>`
       : esc(rink);
     // Upcoming games get a big tap-and-go directions button.
-    const goBtn = address && (!started || isToday)
+    const goBtn = address && !r?.outcome && (!started || isToday)
       ? `<a class="go" href="${esc(mapsUrl(address))}" target="_blank" rel="noopener" aria-label="Directions to ${esc(rink)}">Directions</a>`
       : '';
     const extra = [];
-    if (r?.goals?.length) extra.push(`Goals: ${r.goals.map((x) => esc(x.scorer)).join(', ')}`);
+    if (r?.goals?.length) {
+      extra.push(`Goals: ${r.goals.map((x) => {
+        const assists = [x.assist_1, x.assist_2].filter(Boolean).map(esc);
+        return esc(x.scorer) + (assists.length ? ` (${assists.join(', ')})` : '');
+      }).join(', ')}`);
+    }
+    if (r?.goalie) extra.push(`Goalie: ${esc(r.goalie)}${r.saves != null ? `, ${esc(r.saves)} saves` : ''}`);
     if (r?.note) extra.push(esc(r.note));
     return `<li class="${isToday && !r ? 'today' : ''}"><span class="d"><span class="wd">${esc(fmt.wd(g.start))}</span>${esc(fmt.day(g.start))}</span><span><span class="ha">${isHome ? 'HOME' : 'AWAY'}</span>${isHome ? 'vs' : 'at'} ${esc(g.opponent)}<span class="sub">${esc(fmt.time(g.start))} · ${rinkHtml}${extra.length ? ' · ' + extra.join(' · ') : ''}</span>${goBtn}</span>${right}</li>`;
   }).join('');
