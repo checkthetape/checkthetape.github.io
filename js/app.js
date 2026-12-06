@@ -384,6 +384,13 @@ async function share(text, btn) {
   } catch { /* the person closed the share sheet */ }
 }
 
+// The section menu is see-through over the ice; frost it only once it sticks over content.
+const jump = document.querySelector('.jump');
+if (jump) {
+  const hero = document.querySelector('.hero');
+  new IntersectionObserver(([e]) => jump.classList.toggle('stuck', !e.isIntersecting), { threshold: 0 }).observe(hero);
+}
+
 (async () => {
   try {
     const cfg = await loadConfig();

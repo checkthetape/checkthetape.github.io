@@ -102,7 +102,9 @@ a{color:var(--link)}
 .eyebrow{display:flex;align-items:center;gap:var(--s2);font:700 var(--fs-xs)/1 var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 var(--s3)}
 
 /* Section navigation: sticky row of chips */
-.jump{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.jump{position:sticky;top:0;z-index:5;background:transparent;transition:background-color .2s}
+/* Once it sticks over content, frost it so pills stay readable (js toggles .stuck). */
+.jump.stuck{background:color-mix(in srgb,var(--bg) 60%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
 .jump ul{list-style:none;margin:0 auto;display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;padding-top:var(--s2);padding-bottom:var(--s2)}
 .jump ul::-webkit-scrollbar{display:none}
 .jump li{flex:none}
