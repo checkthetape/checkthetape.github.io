@@ -1,7 +1,7 @@
 // Check The Tape — renders the page from config/team.json, data/standings.json
 // and (when reachable) the database. Nothing team-specific is hard-coded here.
-import { loadConfig, loadStandings, loadSeasonData, sendRemovalRequest } from './data.js';
-import { autoHighlights } from './highlights.js';
+import { loadConfig, loadStandings, loadSeasonData, sendRemovalRequest } from './data.js?v=20261206a';
+import { autoHighlights } from './highlights.js?v=20261206a';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
