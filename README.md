@@ -4,6 +4,7 @@ An unofficial fan page for a high school team: standings, schedule, results, hig
 
 - `index.html`, `css/`, `js/app.js`: the page.
 - `js/data.js`: every database call. Reads use the public (publishable) key only.
+- `tools/check-colors.mjs`: checks team colours against the contrast targets (`node tools/check-colors.mjs`).
 - `config/team.json`: everything team-specific (name, colours, schools, coaches, schedule, MPA ids). Change this to follow a different team or season.
 - `data/standings.json`: MPA Heal Point standings snapshot (to be refreshed by a scheduled job).
 - `supabase/migrations/`: database tables and row-level security.
