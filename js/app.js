@@ -1,6 +1,6 @@
 // Check The Tape — renders the page from config/team.json, data/standings.json
 // and (when reachable) the database. Nothing team-specific is hard-coded here.
-import { loadConfig, loadStandings, loadSeasonData } from './data.js';
+import { loadConfig, loadStandings, loadSeasonData, sendRemovalRequest } from './data.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -299,11 +299,50 @@ function render(cfg, standings, db) {
   // Footer
   const ad = cfg.athletic_director;
   const contact = cfg.contact_email
-    ? `<a href="mailto:${esc(cfg.contact_email)}">${esc(cfg.contact_email)}</a>`
-    : (ad ? 'the athletic director (below)' : 'the team');
-  $('takedown').innerHTML = `Families: to remove a player's name or photo, contact ${contact}. It will come down.`;
-  if (ad) $('ad').innerHTML = `Athletic director: ${esc(ad.name)}, <a href="mailto:${esc(ad.email)}">${esc(ad.email)}</a>, ${esc(ad.phone)}${ad.social ? ` · ${esc(ad.social)}` : ''}`;
+    ? `, or email <a href="mailto:${esc(cfg.contact_email)}">${esc(cfg.contact_email)}</a>`
+    : '';
+  $('takedown').innerHTML = `Families: to remove a player's name or anything else, <a href="#remove" id="takedown-link">send a removal request</a>${contact}. It goes only to the person who runs this page, and it will come down.`;
+  $('takedown-link').addEventListener('click', () => { $('remove-details').open = true; });
+  if (ad) $('ad').innerHTML = `School athletics (not this page): athletic director ${esc(ad.name)}, <a href="mailto:${esc(ad.email)}">${esc(ad.email)}</a>, ${esc(ad.phone)}${ad.social ? ` · ${esc(ad.social)}` : ''}`;
   $('updated').textContent = asOf ? `Standings last updated ${asOf}.` : '';
+}
+
+function wireRemovalForm(cfg) {
+  const form = $('remove-form');
+  const status = $('remove-status');
+  if (location.hash === '#remove') $('remove-details').open = true;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const v = Object.fromEntries(new FormData(form));
+    status.className = 'form-status';
+    if (v.website) return; // filled only by bots
+    const what = (v.what || '').trim();
+    const contactInfo = (v.contact || '').trim();
+    if (!what || contactInfo.length < 3) {
+      status.classList.add('err');
+      status.textContent = 'Please say what should come down and how to reach you.';
+      return;
+    }
+    const btn = form.querySelector('button');
+    btn.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      await sendRemovalRequest(cfg, {
+        what,
+        contact: contactInfo,
+        where_seen: (v.where_seen || '').trim() || null,
+        name: (v.name || '').trim() || null,
+        connection: v.connection || null,
+      });
+      form.reset();
+      status.textContent = 'Sent. Thank you. You’ll hear back at the contact you gave.';
+    } catch {
+      status.classList.add('err');
+      status.textContent = 'That didn’t send. Please try again in a few minutes.';
+    } finally {
+      btn.disabled = false;
+    }
+  });
 }
 
 async function share(text, btn) {
@@ -322,6 +361,7 @@ async function share(text, btn) {
     const cfg = await loadConfig();
     const [standings, db] = await Promise.all([loadStandings(), loadSeasonData(cfg)]);
     render(cfg, standings, db);
+    wireRemovalForm(cfg);
   } catch (err) {
     console.error(err);
     $('team-name').textContent = 'Check The Tape';

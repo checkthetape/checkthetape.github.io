@@ -228,3 +228,14 @@ tr.us .bar i{background:var(--accent-fill)}
   .board{grid-column:1}
   .next-card{grid-column:2;grid-row:2/5;align-self:stretch}
 }
+
+/* Forms (removal request) */
+.remove-card .form{padding:0 var(--s4) var(--s4);margin-top:0}
+.form{display:grid;gap:var(--s4);margin-top:var(--s4)}
+.form label{display:grid;gap:var(--s1);font-weight:600}
+.form .req,.form .opt{font-size:var(--fs-xs);font-weight:600;color:var(--muted)}
+.form input,.form textarea,.form select{font:inherit;font-weight:400;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-btn);padding:var(--s3);min-height:var(--tap);width:100%}
+.form input:focus-visible,.form textarea:focus-visible,.form select:focus-visible{outline:3px solid var(--link);outline-offset:1px}
+.form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-status{margin:0;font-weight:600}
+.form-status.err{color:var(--loss)}

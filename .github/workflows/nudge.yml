@@ -1,0 +1,69 @@
+# Twice a day: ask Supabase how many removal and scorekeeper requests are
+# waiting, and open (or update) one GitHub issue so the owner gets notified.
+# Only counts ever reach GitHub: no names, emails or request text, because
+# this repository and its issues are public. Uses the public key only.
+# Also keeps the free Supabase project from pausing for inactivity.
+name: Request nudge
+
+on:
+  schedule:
+    - cron: '0 12 * * *'   # 7 AM Eastern (8 AM in summer)
+    - cron: '0 23 * * *'   # 6 PM Eastern (7 PM in summer)
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  nudge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Count waiting requests and update the nudge issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER_LOGIN: ${{ vars.OWNER_LOGIN }}   # GitHub login to assign, so GitHub notifies them
+        run: |
+          set -euo pipefail
+          URL=$(jq -r .supabase.url config/team.json)
+          KEY=$(jq -r .supabase.publishable_key config/team.json)
+          count() {
+            curl -fsS --retry 3 -X POST "$URL/rest/v1/rpc/$1" \
+              -H "apikey: $KEY" -H 'Content-Type: application/json' -d '{}'
+          }
+          REMOVALS=$(count pending_removal_count)
+          SCOREKEEPERS=$(count pending_request_count)
+          echo "Removal requests: $REMOVALS, scorekeeper requests: $SCOREKEEPERS"
+
+          LABEL=request-nudge
+          gh label create "$LABEL" --color B3122B --description "Requests waiting in Supabase" 2>/dev/null || true
+          OPEN=$(gh issue list --label "$LABEL" --state open --json number --jq '.[0].number // empty')
+          OPEN_TITLE=$(gh issue list --label "$LABEL" --state open --json title --jq '.[0].title // empty')
+
+          if [ "$REMOVALS" -eq 0 ] && [ "$SCOREKEEPERS" -eq 0 ]; then
+            if [ -n "$OPEN" ]; then gh issue close "$OPEN" --comment "Nothing waiting now."; fi
+            exit 0
+          fi
+
+          TITLE="Waiting: $REMOVALS removal, $SCOREKEEPERS scorekeeper"
+          BODY=$(printf '%s\n' \
+            "- Removal requests waiting: **$REMOVALS**" \
+            "- Scorekeeper requests waiting: **$SCOREKEEPERS**" \
+            "" \
+            "Read them in Supabase: Table Editor, tables \`removal_requests\` and \`access_requests\`." \
+            "Set a removal request's status to \`done\` once it's handled." \
+            "" \
+            "Counts only. Details stay in the database, never in this public issue.")
+          if [ -z "$OPEN" ]; then
+            if [ -n "${OWNER_LOGIN:-}" ]; then
+              gh issue create --title "$TITLE" --body "$BODY" --label "$LABEL" --assignee "$OWNER_LOGIN" \
+                || gh issue create --title "$TITLE" --body "$BODY" --label "$LABEL"
+            else
+              gh issue create --title "$TITLE" --body "$BODY" --label "$LABEL"
+            fi
+          elif [ "$OPEN_TITLE" != "$TITLE" ]; then
+            # Counts changed: update and comment, so GitHub sends a fresh notification.
+            gh issue edit "$OPEN" --title "$TITLE" --body "$BODY"
+            gh issue comment "$OPEN" --body "Now waiting: $REMOVALS removal, $SCOREKEEPERS scorekeeper."
+          fi

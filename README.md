@@ -8,5 +8,6 @@ An unofficial fan page for a high school team: standings, schedule, results, hig
 - `config/team.json`: everything team-specific (name, colours, schools, coaches, schedule, MPA ids). Change this to follow a different team or season.
 - `data/standings.json`: MPA Heal Point standings snapshot (to be refreshed by a scheduled job).
 - `supabase/migrations/`: database tables and row-level security.
+- `.github/workflows/nudge.yml`: twice a day, opens a GitHub issue with the count of waiting removal and scorekeeper requests (counts only). Set the repo variable `OWNER_LOGIN` to get it assigned to you.
 
 Not run by any school or by the Maine Principals’ Association.

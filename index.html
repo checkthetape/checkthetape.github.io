@@ -174,6 +174,38 @@
     </div>
     <dl class="card facts" id="team-facts"></dl>
   </section>
+
+  <section class="section" id="remove" aria-labelledby="remove-h">
+    <div class="section-head">
+      <span class="badge" aria-hidden="true"><svg class="i"><use href="#i-info"/></svg></span>
+      <h2 id="remove-h">Ask to remove something</h2>
+    </div>
+    <details class="card explain remove-card" id="remove-details">
+      <summary>Remove a player’s name or anything else</summary>
+      <form id="remove-form" class="form" novalidate>
+        <p class="muted">This goes only to the person who runs this page. Your contact details are never shown here. If it’s about a player, it will come down.</p>
+        <label>What should come down? <span class="req">Required</span>
+          <textarea name="what" rows="3" maxlength="1000" required></textarea></label>
+        <label>Where is it? <span class="opt">Optional</span>
+          <input name="where_seen" maxlength="300" placeholder="For example: Dec 5 result, a news link"></label>
+        <label>How can we reach you? <span class="req">Required</span>
+          <input name="contact" maxlength="254" required autocomplete="email" placeholder="Email or phone"></label>
+        <label>Your name <span class="opt">Optional</span>
+          <input name="name" maxlength="100" autocomplete="name"></label>
+        <label>You are a… <span class="opt">Optional</span>
+          <select name="connection">
+            <option value=""></option>
+            <option>Parent or guardian</option>
+            <option>Player</option>
+            <option>Coach or school staff</option>
+            <option>Other</option>
+          </select></label>
+        <label class="hp" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
+        <button class="btn btn-primary btn-block" type="submit">Send request</button>
+        <p class="form-status" id="remove-status" role="status" aria-live="polite"></p>
+      </form>
+    </details>
+  </section>
 </main>
 
 <footer class="foot">
