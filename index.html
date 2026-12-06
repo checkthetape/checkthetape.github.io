@@ -11,6 +11,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<script>
+  // Apply a saved light/dark choice before the page paints, so it never flashes.
+  try { const t = localStorage.getItem('ctt-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
 </head>
 <body>
 <!-- Icon set: original line icons on a 24px grid, 2px stroke, drawn for this site.
@@ -43,6 +47,9 @@
     <symbol id="i-whistle" viewBox="0 0 24 24"><circle cx="8.5" cy="14.5" r="5.5"/><path d="M8.5 9H21v4.5h-7.2M6 4.5l1 2M11 3.5v2.5"/></symbol>
     <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
     <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+    <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
   </defs>
 </svg>
@@ -54,7 +61,10 @@
   <div class="wrap">
     <div class="topbar">
       <span class="brand"><svg class="i" aria-hidden="true"><use href="#i-tape"/></svg>Check The Tape</span>
-      <span class="chip chip-silver">Unofficial fan page</span>
+      <span class="top-right">
+        <span class="chip chip-silver">Unofficial fan page</span>
+        <button type="button" class="theme-btn" id="theme-btn" aria-label="Colour theme: auto. Change theme"><svg class="i" aria-hidden="true"><use href="#i-auto"/></svg><span>Auto</span></button>
+      </span>
     </div>
     <h1 id="team-name">Loading…</h1>
     <p class="tagline" id="tagline"></p>
@@ -144,6 +154,7 @@
       <span class="badge" aria-hidden="true"><svg class="i"><use href="#i-highlight"/></svg></span>
       <h2 id="hl-h">Highlights</h2>
     </div>
+    <p class="hint">Made from the official score sheet after each game: 2+ goals, 3+ points, 30+ saves, shutouts and the first win.</p>
     <div id="hl"></div>
   </section>
 

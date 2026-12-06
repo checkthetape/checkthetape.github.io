@@ -7,6 +7,9 @@
 :root{
   color-scheme:light dark;
 
+  /* Theme: follows the device unless the toggle in the header picks one
+     (data-theme on <html>, set before first paint by the script in <head>). */
+
   /* Team colours (overridden from config/team.json) */
   --team-blue:#15377e;   /* royal navy: buttons, links, highlights */
   --team-navy:#0b1f4d;   /* deepest blue: header, highlight cards, footer */
@@ -91,6 +94,11 @@ a{color:var(--link)}
 .topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2) var(--s3);margin-bottom:var(--s5)}
 .brand{display:inline-flex;white-space:nowrap;align-items:center;gap:var(--s2);font:800 var(--fs-lg)/1 var(--font-display);letter-spacing:.04em;text-transform:uppercase;color:var(--team-silver)}
 .brand .i{width:1.5em;height:1.5em}
+.top-right{display:inline-flex;align-items:center;gap:var(--s2)}
+/* Light / dark / auto. Sits on the navy header in every theme, so its colours are fixed. */
+.theme-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:var(--r-pill);border:1.5px solid color-mix(in srgb,var(--team-silver) 70%,transparent);background:color-mix(in srgb,var(--team-navy) 55%,transparent);color:#fff;font:700 var(--fs-sm)/1 var(--font-body);cursor:pointer}
+.theme-btn:hover{background:color-mix(in srgb,var(--team-navy) 85%,transparent)}
+.theme-btn .i{width:18px;height:18px;color:var(--team-silver)}
 .hero h1{font-size:var(--fs-display);margin:0 0 var(--s2);text-wrap:balance}
 .tagline{margin:0 0 var(--s5);color:var(--header-ink);max-width:46ch}
 .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);margin:0 0 var(--s4)}
@@ -147,7 +155,8 @@ a{color:var(--link)}
 .result{display:flex;align-items:center;gap:var(--s3)}
 .outcome{display:grid;place-items:center;width:48px;height:48px;border-radius:var(--r-btn);font:800 var(--fs-xl)/1 var(--font-display);color:#fff}
 .outcome.W{background:var(--win)}.outcome.L{background:var(--loss)}.outcome.T{background:var(--muted)}
-@media (prefers-color-scheme:dark){.outcome{color:#07122b}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .outcome{color:#07122b}}
+:root[data-theme=dark] .outcome{color:#07122b}
 .score{font:800 var(--fs-2xl)/1 var(--font-display);font-variant-numeric:tabular-nums}
 .score .dash{color:var(--muted);padding:0 2px}
 .ot{font-size:var(--fs-sm);font-weight:700;color:var(--muted)}
@@ -218,12 +227,14 @@ tr.us .bar i{background:var(--accent-fill)}
 .hero.ice{background:url("../img/ice/hero-tall.webp") center/cover no-repeat,var(--team-navy)}
 .hl-card.ice{background:url("../img/ice/highlight-tall.webp") center/cover no-repeat,var(--team-navy)}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("../img/ice/page-tall.webp") center/cover no-repeat,var(--bg)}
-@media (prefers-color-scheme:dark){body::before{background-image:url("../img/ice/page-tall-dark.webp")}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) body::before{background-image:url("../img/ice/page-tall-dark.webp")}}
+:root[data-theme=dark] body::before{background-image:url("../img/ice/page-tall-dark.webp")}
 @media (min-width:760px){
   .hero.ice{background-image:url("../img/ice/hero-wide.webp")}
   body::before{background-image:url("../img/ice/page-wide.webp")}
 }
-@media (min-width:760px) and (prefers-color-scheme:dark){body::before{background-image:url("../img/ice/page-wide-dark.webp")}}
+@media (min-width:760px) and (prefers-color-scheme:dark){:root:not([data-theme=light]) body::before{background-image:url("../img/ice/page-wide-dark.webp")}}
+@media (min-width:760px){:root[data-theme=dark] body::before{background-image:url("../img/ice/page-wide-dark.webp")}}
 
 /* Playoff path */
 .path{list-style:none;margin:0;padding:0}
@@ -275,4 +286,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("../img
 .form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .form-status{margin:0;font-weight:600}
 .form-status.err{color:var(--loss)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
 .linkish{font:inherit;color:#fff;text-decoration:underline;background:none;border:0;padding:0;cursor:pointer;min-height:24px}
