@@ -12,4 +12,6 @@ An unofficial fan page for a high school team: standings, schedule, results, hig
 - `supabase/migrations/`: database tables and row-level security.
 - `.github/workflows/nudge.yml`: twice a day, opens a GitHub issue with the count of waiting removal and scorekeeper requests (counts only). Set the repo variable `OWNER_LOGIN` to get it assigned to you.
 
+When you change CSS or JS, bump the `?v=` value in `index.html` and the imports at the top of `js/app.js`, or phones keep the old files for a while.
+
 Not run by any school or by the Maine Principals’ Association.
