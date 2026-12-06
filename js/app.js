@@ -37,7 +37,9 @@ function pickResult(results) {
   const shown = official || fan;
   // Scorers: the official list wins when it has names; otherwise the fan list shows.
   const goals = (official?.goals?.length ? official.goals : fan?.goals) || [];
-  return { ...shown, goals: [...goals].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0)), isFan: !official };
+  const byOrder = (list) => [...(list || [])].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
+  // When both exist, the official result shows and the fan report folds underneath it.
+  return { ...shown, goals: byOrder(goals), isFan: !official, fan: official && fan ? fan : null };
 }
 
 // ---------- Carousel ----------
@@ -129,20 +131,30 @@ function upcomingCard(fmt, g, isToday) {
   </article>`;
 }
 
+function outcomeBlock(r) {
+  const letter = WIN.has(r.outcome) ? 'W' : LOSS.has(r.outcome) ? 'L' : 'T';
+  const word = { W: 'Win', L: 'Loss', T: 'Tie' }[letter];
+  const hasScore = r.team_score != null && r.opponent_score != null;
+  return `<div class="result">
+      <span class="outcome ${letter}" role="img" aria-label="${word}">${letter}</span>
+      ${hasScore ? `<span class="score" aria-label="${esc(r.team_score)} to ${esc(r.opponent_score)}">${esc(r.team_score)}<span class="dash" aria-hidden="true">–</span>${esc(r.opponent_score)}</span>` : ''}
+      ${EXTRA[r.outcome] ? `<span class="ot">${EXTRA[r.outcome]}</span>` : ''}
+    </div>`;
+}
+
 function resultCard(fmt, g, hasDb) {
   const isHome = g.home_away === 'home';
   const r = g.result;
   let body;
   if (r?.outcome) {
-    const letter = WIN.has(r.outcome) ? 'W' : LOSS.has(r.outcome) ? 'L' : 'T';
-    const word = { W: 'Win', L: 'Loss', T: 'Tie' }[letter];
-    const hasScore = r.team_score != null && r.opponent_score != null;
-    body = `<div class="result">
-      <span class="outcome ${letter}" role="img" aria-label="${word}">${letter}</span>
-      ${hasScore ? `<span class="score" aria-label="${esc(r.team_score)} to ${esc(r.opponent_score)}">${esc(r.team_score)}<span class="dash" aria-hidden="true">–</span>${esc(r.opponent_score)}</span>` : ''}
-      ${EXTRA[r.outcome] ? `<span class="ot">${EXTRA[r.outcome]}</span>` : ''}
-    </div>
-    ${r.isFan ? `<span><span class="chip chip-fan">Fan report</span></span>` : ''}`;
+    body = outcomeBlock(r);
+    if (r.isFan) body += `<span><span class="chip chip-fan">Fan report</span></span>`;
+    else if (r.source) {
+      const src = r.source_url && safeUrl(r.source_url) !== '#'
+        ? `<a href="${esc(safeUrl(r.source_url))}" target="_blank" rel="noopener">${esc(r.source)}${icon('external')}</a>`
+        : esc(r.source);
+      body += `<p class="source">Official · ${src}</p>`;
+    }
     if (r.goals?.length) {
       body += `<h4 class="sub-h">${icon('goal')}Goals</h4><ul class="goals">${r.goals.map((x) => {
         const assists = [x.assist_1, x.assist_2].filter(Boolean).map(esc);
@@ -153,6 +165,10 @@ function resultCard(fmt, g, hasDb) {
       body += `<ul class="rows"><li>${icon('goalie')}<span><b>${esc(r.goalie)}</b>${r.saves != null ? `, ${esc(r.saves)} saves` : ''}</span></li></ul>`;
     }
     if (r.note) body += `<p class="muted">${esc(r.note)}</p>`;
+    if (r.fan?.outcome) {
+      const when = r.fan.entered_at ? `Entered ${fmt.wd(new Date(r.fan.entered_at))} ${fmt.day(new Date(r.fan.entered_at))}` : '';
+      body += `<details class="alt"><summary>Fan report</summary><div class="alt-body">${outcomeBlock(r.fan)}${when ? `<p class="muted">${esc(when)}</p>` : ''}</div></details>`;
+    }
   } else {
     body = `<span><span class="chip">${hasDb ? 'Score coming' : 'Score unavailable'}</span></span>`;
   }
@@ -221,8 +237,8 @@ function render(cfg, standings, db) {
 
   $('post').innerHTML = (cfg.playoffs || []).map((p) => `<li>
       <span class="date"><span class="wd">${esc(plainDate(p.date, { weekday: 'short' }))}</span>${esc(plainDate(p.date, { month: 'short', day: 'numeric' }))}</span>
-      <div><h3>${esc(p.round)}</h3><p class="muted">${esc(p.detail)}</p>
-      ${p.rink_address ? ext(mapsUrl(p.rink_address), `${icon('directions')}Directions`, 'btn btn-ghost', `Directions for the ${p.round}`) : ''}</div>
+      <div><div class="round"><h3>${esc(p.round)}</h3>${p.qualified ? '' : '<span class="chip chip-if">If qualified</span>'}</div><p class="muted">${esc(p.detail)}</p>
+      ${p.rink_address ? ext(mapsUrl(p.rink_address), `${icon('directions')}Directions`, 'btn btn-primary', `Directions for the ${p.round}`) : ''}</div>
     </li>`).join('');
 
   // Record: from results when the database is reachable, else from standings
@@ -284,7 +300,7 @@ function render(cfg, standings, db) {
   $('hl').innerHTML = carousel('Highlights', hl.map((h) => {
     const g = h.game_id && gameById.get(h.game_id);
     const when = g ? `${g.home_away === 'home' ? 'vs' : 'at'} ${g.opponent} · ${fmt.day(g.start)}` : (h.happened_on ? plainDate(h.happened_on, { month: 'short', day: 'numeric' }) : '');
-    return `<article class="card hl-card">${icon('highlight')}<h3 class="big">${esc(h.headline)}</h3>${when ? `<span class="when">${esc(when)}</span>` : ''}<p>${esc(h.line)}</p></article>`;
+    return `<article class="card hl-card ice">${icon('highlight')}<h3 class="big">${esc(h.headline)}</h3>${when ? `<span class="when">${esc(when)}</span>` : ''}<p>${esc(h.line)}</p></article>`;
   }), db ? 'No highlights yet.' : 'Highlights will be back shortly.');
 
   const news = db?.news || [];

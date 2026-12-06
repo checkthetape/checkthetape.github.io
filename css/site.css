@@ -22,7 +22,9 @@
   --link:light-dark(var(--team-blue),color-mix(in srgb,var(--team-blue) 30%,#fff));
   --accent-fill:light-dark(var(--team-blue),color-mix(in srgb,var(--team-blue) 30%,#fff));
   --on-accent:light-dark(#fff,#07122b);
-  --metal:linear-gradient(135deg,#f4f6f9 0%,var(--team-silver) 55%,#9aa5b4 100%);
+  --metal-hi:#f4f6f9;--metal-lo:#9aa5b4;
+  --metal:linear-gradient(135deg,var(--metal-hi) 0%,var(--team-silver) 55%,var(--metal-lo) 100%);
+  --header-ink:#dfe6f1; /* tagline, highlight text, footer on navy */
   --us-row:light-dark(color-mix(in srgb,var(--team-silver) 35%,#fff),color-mix(in srgb,var(--team-blue) 45%,#0f1f42));
 
   /* Outcome colours (never the only signal: always with W/L text) */
@@ -76,6 +78,7 @@ a{color:var(--link)}
 .chip-home{background:var(--accent-fill);color:var(--on-accent)}
 .chip-away{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
 .chip-today{background:var(--metal);color:#0b1f4d}
+.chip-if{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 2px var(--line)}
 .chip-fan{background:var(--warn-bg);color:var(--warn-ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:var(--tap);padding:0 var(--s4);border-radius:var(--r-btn);font:600 var(--fs-md)/1 var(--font-body);text-decoration:none;border:0;cursor:pointer}
 .btn-primary{background:var(--accent-fill);color:var(--on-accent)}
@@ -89,7 +92,7 @@ a{color:var(--link)}
 .brand{display:inline-flex;white-space:nowrap;align-items:center;gap:var(--s2);font:800 var(--fs-lg)/1 var(--font-display);letter-spacing:.04em;text-transform:uppercase;color:var(--team-silver)}
 .brand .i{width:1.5em;height:1.5em}
 .hero h1{font-size:var(--fs-display);margin:0 0 var(--s2);text-wrap:balance}
-.tagline{margin:0 0 var(--s5);color:#dfe6f1;max-width:46ch}
+.tagline{margin:0 0 var(--s5);color:var(--header-ink);max-width:46ch}
 .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);margin:0 0 var(--s4)}
 .stat{background:rgb(0 0 0/.28);border:1px solid color-mix(in srgb,var(--team-silver) 45%,transparent);border-radius:var(--r-btn);padding:var(--s3) var(--s2);text-align:center}
 .stat dt{font-size:var(--fs-xs);font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--team-silver)}
@@ -190,11 +193,33 @@ tr.us .bar i{background:var(--accent-fill)}
 .explain summary{display:flex;align-items:center;gap:var(--s2);min-height:var(--tap);padding:0 var(--s4);font-weight:600;cursor:pointer;color:var(--link)}
 .points{margin:0;padding:0 var(--s4) var(--s4) calc(var(--s4) + 1.2em);display:grid;gap:var(--s2)}
 
+/* Official source line and the folded fan report */
+.source{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s2);font-size:var(--fs-sm);font-weight:600;color:var(--muted);margin:0}
+.source a{display:inline-flex;align-items:center;gap:var(--s1);min-height:var(--tap)}
+.alt{border-top:1px solid var(--line);margin:0 calc(-1*var(--s4));padding:0 var(--s4)}
+.alt summary{display:flex;align-items:center;gap:var(--s2);min-height:var(--tap);font-weight:600;color:var(--link);cursor:pointer;list-style:none}
+.alt summary::-webkit-details-marker{display:none}
+.alt summary::after{content:"+";margin-left:auto;font:700 var(--fs-lg)/1 var(--font-body)}
+.alt[open] summary::after{content:"–"}
+.alt-body{display:grid;gap:var(--s2);padding:0 0 var(--s3)}
+.alt .result{gap:var(--s2)}
+.alt .outcome{width:36px;height:36px;font-size:var(--fs-lg)}
+.alt .score{font-size:var(--fs-xl)}
+
+/* Ice: rink-ice photos with the team colour already baked in (tools/tint-ice.py),
+   so the repo holds finished design pieces, never a plain stock photo.
+   Header: 88% team gradient over the ice; highlight cards: 85% navy.
+   Another team re-runs the script with its own colours. */
+.hero.ice{background:url("../img/ice/hero-tall.webp") center/cover no-repeat,var(--team-navy)}
+.hl-card.ice{background:url("../img/ice/highlight-tall.webp") center/cover no-repeat,var(--team-navy)}
+@media (min-width:760px){.hero.ice{background-image:url("../img/ice/hero-wide.webp")}}
+
 /* Playoff path */
 .path{list-style:none;margin:0;padding:0}
 .path li{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:var(--s3);padding:var(--s4);border-bottom:1px solid var(--line);align-items:start}
 .path li:last-child{border-bottom:0}
-.path h3{font-size:var(--fs-lg);margin:0 0 var(--s1)}
+.path h3{font-size:var(--fs-lg);margin:0}
+.path .round{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);margin:0 0 var(--s1)}
 .path .btn{margin-top:var(--s2)}
 
 /* Highlight cards: navy with a silver edge */
@@ -202,7 +227,7 @@ tr.us .bar i{background:var(--accent-fill)}
 .hl-card .i{color:var(--team-silver);width:28px;height:28px}
 .hl-card .big{font:800 var(--fs-2xl)/1 var(--font-display);color:#fff}
 .hl-card .when{font-weight:700;color:var(--team-silver);font-size:var(--fs-sm)}
-.hl-card p{margin:0;color:#dfe6f1}
+.hl-card p{margin:0;color:var(--header-ink)}
 
 /* News cards */
 .news-card{display:flex;flex-direction:column;gap:var(--s2)}
@@ -215,7 +240,7 @@ tr.us .bar i{background:var(--accent-fill)}
 @media (min-width:600px){.actions{grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}}
 
 /* Footer */
-.foot{background:var(--team-navy);color:#dfe6f1;font-size:var(--fs-sm);padding:var(--s6) 0;border-top:3px solid var(--team-silver)}
+.foot{background:var(--team-navy);color:var(--header-ink);font-size:var(--fs-sm);padding:var(--s6) 0;border-top:3px solid var(--team-silver)}
 .foot p{margin:0 0 var(--s3)}
 .foot ul{margin:0;padding-left:1.2em;display:grid;gap:var(--s2)}
 .foot a{color:#fff}
