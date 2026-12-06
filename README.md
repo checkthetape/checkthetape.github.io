@@ -4,6 +4,7 @@ An unofficial fan page for a high school team: standings, schedule, results, hig
 
 - `index.html`, `css/`, `js/app.js`: the page.
 - `js/data.js`: every database call. Reads use the public (publishable) key only.
+- `js/highlights.js`: makes highlight cards from official results (rules and thresholds in `config/team.json` → `highlights`).
 - `tools/check-colors.mjs`: checks team colours against the contrast targets (`node tools/check-colors.mjs`).
 - `config/team.json`: everything team-specific (name, colours, schools, coaches, schedule, MPA ids). Change this to follow a different team or season.
 - `img/ice/`: rink-ice images with the team colour baked in (header, highlight cards, page ground). Rebuild with `python3 tools/tint-ice.py <folder of plain photos>`; plain photos never go in the repo.

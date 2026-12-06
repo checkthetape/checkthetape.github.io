@@ -1,6 +1,7 @@
 // Check The Tape — renders the page from config/team.json, data/standings.json
 // and (when reachable) the database. Nothing team-specific is hard-coded here.
 import { loadConfig, loadStandings, loadSeasonData, sendRemovalRequest } from './data.js';
+import { autoHighlights } from './highlights.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -296,12 +297,23 @@ function render(cfg, standings, db) {
 
   // Highlights and news
   const gameById = new Map(games.filter((g) => g.id).map((g) => [g.id, g]));
-  const hl = db?.highlights || [];
-  $('hl').innerHTML = carousel('Highlights', hl.map((h) => {
+  // Cards made from official results, plus any entered by hand (for things a
+  // score sheet can't show, like a "Player to watch" note). Newest first.
+  const when = (g) => `${g.home_away === 'home' ? 'vs' : 'at'} ${g.opponent} · ${fmt.day(g.start)}`;
+  const auto = db ? autoHighlights(games, cfg.highlights, cfg.short_name || cfg.display_name) : [];
+  const manual = (db?.highlights || []).map((h) => {
     const g = h.game_id && gameById.get(h.game_id);
-    const when = g ? `${g.home_away === 'home' ? 'vs' : 'at'} ${g.opponent} · ${fmt.day(g.start)}` : (h.happened_on ? plainDate(h.happened_on, { month: 'short', day: 'numeric' }) : '');
-    return `<article class="card hl-card ice">${icon('highlight')}<h3 class="big">${esc(h.headline)}</h3>${when ? `<span class="when">${esc(when)}</span>` : ''}<p>${esc(h.line)}</p></article>`;
-  }), db ? 'No highlights yet.' : 'Highlights will be back shortly.');
+    return {
+      headline: h.headline,
+      line: h.line,
+      when: g ? when(g) : (h.happened_on ? plainDate(h.happened_on, { month: 'short', day: 'numeric' }) : ''),
+      date: g ? g.start : (h.happened_on ? new Date(`${h.happened_on}T12:00:00Z`) : new Date(0)),
+    };
+  });
+  const hl = [...auto.map((c) => ({ ...c, when: when(c.game) })), ...manual].sort((a, b) => b.date - a.date);
+  $('hl').innerHTML = carousel('Highlights', hl.map((h) =>
+    `<article class="card hl-card ice">${icon('highlight')}<h3 class="big">${esc(h.headline)}</h3>${h.when ? `<span class="when">${esc(h.when)}</span>` : ''}<p>${esc(h.line)}</p></article>`,
+  ), db ? 'Highlights show up here after games, from the official score sheet.' : 'Highlights will be back shortly.');
 
   const news = db?.news || [];
   $('news-cards').innerHTML = carousel('News articles', news.map((n) => `<article class="card news-card">
@@ -383,6 +395,32 @@ async function share(text, btn) {
     setTimeout(() => { label.textContent = 'Share'; }, 2000);
   } catch { /* the person closed the share sheet */ }
 }
+
+// Light / dark / auto. Auto follows the device. The choice is kept on this
+// device only (localStorage), never sent anywhere.
+function wireTheme() {
+  const btn = $('theme-btn');
+  if (!btn) return;
+  const order = ['auto', 'light', 'dark'];
+  const names = { auto: 'Auto', light: 'Light', dark: 'Dark' };
+  const icons = { auto: 'auto', light: 'sun', dark: 'moon' };
+  const show = (t) => {
+    btn.querySelector('use').setAttribute('href', `#i-${icons[t]}`);
+    btn.querySelector('span').textContent = names[t];
+    const nextT = order[(order.indexOf(t) + 1) % order.length];
+    btn.setAttribute('aria-label', `Colour theme: ${names[t].toLowerCase()}. Switch to ${names[nextT].toLowerCase()}`);
+  };
+  let theme = document.documentElement.dataset.theme || 'auto';
+  show(theme);
+  btn.addEventListener('click', () => {
+    theme = order[(order.indexOf(theme) + 1) % order.length];
+    if (theme === 'auto') delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = theme;
+    try { if (theme === 'auto') localStorage.removeItem('ctt-theme'); else localStorage.setItem('ctt-theme', theme); } catch { /* private mode */ }
+    show(theme);
+  });
+}
+wireTheme();
 
 // The section menu is see-through over the ice; frost it only once it sticks over content.
 const jump = document.querySelector('.jump');

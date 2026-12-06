@@ -28,6 +28,12 @@
     "address": "190 Birch St, Lewiston, ME"
   },
   "timezone": "America/New_York",
+  "highlights": {
+    "multi_goal": 2,
+    "points": 3,
+    "saves": 30,
+    "shutout": true
+  },
   "mpa": {
     "tournament_id": 108,
     "division_id": 41,
