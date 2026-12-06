@@ -300,7 +300,7 @@ function render(cfg, standings, db) {
   $('hl').innerHTML = carousel('Highlights', hl.map((h) => {
     const g = h.game_id && gameById.get(h.game_id);
     const when = g ? `${g.home_away === 'home' ? 'vs' : 'at'} ${g.opponent} · ${fmt.day(g.start)}` : (h.happened_on ? plainDate(h.happened_on, { month: 'short', day: 'numeric' }) : '');
-    return `<article class="card hl-card ice ice-blue">${icon('highlight')}<h3 class="big">${esc(h.headline)}</h3>${when ? `<span class="when">${esc(when)}</span>` : ''}<p>${esc(h.line)}</p></article>`;
+    return `<article class="card hl-card ice">${icon('highlight')}<h3 class="big">${esc(h.headline)}</h3>${when ? `<span class="when">${esc(when)}</span>` : ''}<p>${esc(h.line)}</p></article>`;
   }), db ? 'No highlights yet.' : 'Highlights will be back shortly.');
 
   const news = db?.news || [];

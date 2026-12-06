@@ -206,15 +206,13 @@ tr.us .bar i{background:var(--accent-fill)}
 .alt .outcome{width:36px;height:36px;font-size:var(--fs-lg)}
 .alt .score{font-size:var(--fs-xl)}
 
-/* Ice: the owner's rink photos under the team colour, laid over at 88% (header)
-   and 85% (highlight cards). Never behind text on bg or surface. Going past
-   12-15% ice pushes silver labels toward the 4.5:1 floor. */
-.ice{--ice-wide:url("../img/ice/ice-scratched-grey-wide.webp");--ice-tall:url("../img/ice/ice-scratched-grey-portrait.webp")}
-.ice.ice-blue{--ice-wide:url("../img/ice/ice-blue-wide.webp");--ice-tall:url("../img/ice/ice-blue-portrait.webp")}
-.ice.ice-sweep{--ice-wide:url("../img/ice/ice-sweep-wide.webp");--ice-tall:url("../img/ice/ice-sweep-portrait.webp")}
-.hero.ice{background:linear-gradient(180deg,color-mix(in srgb,var(--team-blue) 88%,transparent),color-mix(in srgb,var(--team-navy) 88%,transparent) 85%),var(--ice-tall) center/cover no-repeat,var(--team-navy)}
-.hl-card.ice{background:linear-gradient(color-mix(in srgb,var(--team-navy) 85%,transparent),color-mix(in srgb,var(--team-navy) 85%,transparent)),var(--ice-tall) center/cover no-repeat,var(--team-navy)}
-@media (min-width:760px){.hero.ice{background:linear-gradient(180deg,color-mix(in srgb,var(--team-blue) 88%,transparent),color-mix(in srgb,var(--team-navy) 88%,transparent) 85%),var(--ice-wide) center/cover no-repeat,var(--team-navy)}}
+/* Ice: rink-ice photos with the team colour already baked in (tools/tint-ice.py),
+   so the repo holds finished design pieces, never a plain stock photo.
+   Header: 88% team gradient over the ice; highlight cards: 85% navy.
+   Another team re-runs the script with its own colours. */
+.hero.ice{background:url("../img/ice/hero-tall.webp") center/cover no-repeat,var(--team-navy)}
+.hl-card.ice{background:url("../img/ice/highlight-tall.webp") center/cover no-repeat,var(--team-navy)}
+@media (min-width:760px){.hero.ice{background-image:url("../img/ice/hero-wide.webp")}}
 
 /* Playoff path */
 .path{list-style:none;margin:0;padding:0}
