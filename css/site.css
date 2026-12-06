@@ -206,13 +206,22 @@ tr.us .bar i{background:var(--accent-fill)}
 .alt .outcome{width:36px;height:36px;font-size:var(--fs-lg)}
 .alt .score{font-size:var(--fs-xl)}
 
-/* Ice: rink-ice photos with the team colour already baked in (tools/tint-ice.py),
+/* Ice: rink-ice photos with the colour already baked in (tools/tint-ice.py),
    so the repo holds finished design pieces, never a plain stock photo.
-   Header: 88% team gradient over the ice; highlight cards: 85% navy.
-   Another team re-runs the script with its own colours. */
+   Header: team gradient with scratches lifted 24% toward ice white.
+   Highlight cards: navy, same lift. Page ground: pale silver ice behind the
+   cards (dark theme: deep navy ice), fixed so it doesn't stretch with the page.
+   Text that sits straight on the page ground (section titles, hints) was
+   checked on its darkest patch: ink 14:1, muted 5.8:1, link 9.1:1. */
 .hero.ice{background:url("../img/ice/hero-tall.webp") center/cover no-repeat,var(--team-navy)}
 .hl-card.ice{background:url("../img/ice/highlight-tall.webp") center/cover no-repeat,var(--team-navy)}
-@media (min-width:760px){.hero.ice{background-image:url("../img/ice/hero-wide.webp")}}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("../img/ice/page-tall.webp") center/cover no-repeat,var(--bg)}
+@media (prefers-color-scheme:dark){body::before{background-image:url("../img/ice/page-tall-dark.webp")}}
+@media (min-width:760px){
+  .hero.ice{background-image:url("../img/ice/hero-wide.webp")}
+  body::before{background-image:url("../img/ice/page-wide.webp")}
+}
+@media (min-width:760px) and (prefers-color-scheme:dark){body::before{background-image:url("../img/ice/page-wide-dark.webp")}}
 
 /* Playoff path */
 .path{list-style:none;margin:0;padding:0}
