@@ -250,6 +250,17 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("../img
 .hl-card .big{font:800 var(--fs-2xl)/1 var(--font-display);color:#fff}
 .hl-card .when{font-weight:700;color:var(--team-silver);font-size:var(--fs-sm)}
 .hl-card p{margin:0;color:var(--header-ink)}
+.hl-head{display:flex;align-items:center;gap:var(--s2)}
+.hl-head .big{margin:0}
+.hl-card .hl-line{font-size:var(--fs-md);color:#fff;font-weight:600}
+/* Score-sheet rows: label left in silver caps, names right. Silver on navy 9.6:1, header-ink 13:1. */
+.hl-rows{margin:var(--s2) 0 0;padding-top:var(--s3);border-top:1px solid color-mix(in srgb,var(--team-silver) 35%,transparent);display:grid;gap:var(--s2)}
+.hl-rows div{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:var(--s3);align-items:baseline}
+.hl-rows dt{font-size:var(--fs-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--team-silver)}
+.hl-rows dd{margin:0;color:var(--header-ink);font-size:var(--fs-sm)}
+.hl-rows dd span{display:block}
+.hl-rows b{color:#fff;font-weight:700}
+.hl-rows .res-w,.hl-rows .res-l,.hl-rows .res-t{color:#fff;font-weight:700}
 
 /* News cards */
 .news-card{display:flex;flex-direction:column;gap:var(--s2)}
