@@ -2,11 +2,11 @@
 -- Headline, outlet, date and link only; no article text.
 -- Neither source's own headline is about this team (a basketball roundup and a
 -- statewide score list), so the card shows the game line, like the Dec 2 card.
+-- id is an identity column, so it is left to the database.
 -- Safe to run twice: a link already in the table is skipped.
 
-insert into public.news (id, season, team_key, headline, outlet, published_on, url)
-select (select coalesce(max(id), 0) from public.news) + row_number() over (order by v.published_on),
-       '2026-27', 'lewiston-coop', v.headline, v.outlet, v.published_on, v.url
+insert into public.news (season, team_key, headline, outlet, published_on, url)
+select '2026-27', 'lewiston-coop', v.headline, v.outlet, v.published_on, v.url
 from (values
   ('Portland co-op 5, Lewiston co-op 3', 'Central Maine', date '2026-12-10',
    'https://www.centralmaine.com/2026/12/10/high-schools-thursday-lawrence-boys-basketball-fends-off-messalonskee/'),
