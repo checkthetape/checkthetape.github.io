@@ -2,48 +2,48 @@
   "season": "2026-27",
   "region": "North",
   "source": "https://www.mpa.cc/TournamentCentralRankings.aspx?TournamentID=108&DivisionID=41&LeagueID=-1",
-  "fetched_at": "2026-12-11T23:16:00Z",
+  "fetched_at": "2026-12-19T00:11:00Z",
   "note": "Copied by hand from the MPA page. The MPA asks that bots not read its rankings, so this file is updated by a person, not a scraper.",
   "rows": [
     {
       "rank": 1,
-      "team": "Yarmouth/Freeport",
-      "record": "3-1-1",
-      "pi": 7.778,
-      "ti": 15.741
+      "team": "Red Hornets (Edward Little co-op)",
+      "record": "7-1-0",
+      "pi": 15.556,
+      "ti": 35.802
     },
     {
       "rank": 2,
-      "team": "Black Tigers",
-      "record": "5-0-1",
-      "pi": 12.222,
-      "ti": 15.741
+      "team": "Yarmouth/Freeport",
+      "record": "5-1-2",
+      "pi": 13.333,
+      "ti": 29.012
     },
     {
       "rank": 3,
-      "team": "Red Hornets (Edward Little co-op)",
-      "record": "5-1-0",
-      "pi": 11.111,
-      "ti": 12.963
+      "team": "Black Tigers",
+      "record": "6-1-1",
+      "pi": 14.444,
+      "ti": 22.84
     },
     {
       "rank": 4,
       "team": "Penobscot",
-      "record": "3-2-0",
+      "record": "3-4-0",
       "pi": 6.667,
-      "ti": 2.346
+      "ti": 3.58
     },
     {
       "rank": 5,
       "team": "Blue Devils (Lewiston co-op)",
-      "record": "1-4-0",
-      "pi": 2.222,
-      "ti": 1.235
+      "record": "2-5-0",
+      "pi": 4.444,
+      "ti": 1.79
     },
     {
       "rank": 6,
       "team": "Brunswick",
-      "record": "2-3-0",
+      "record": "2-5-0",
       "pi": 4.444,
       "ti": 1.111
     }
